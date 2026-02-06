@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Сайт внутри сайта</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: #0f0f1a;
+      font-family: system-ui, sans-serif;
+      color: #e0e0ff;
+    }
+    header {
+      padding: 12px 20px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    input[type="url"] {
+      flex: 1;
+      min-width: 280px;
+      padding: 10px 14px;
+      font-size: 1.1rem;
+      border: 1px solid #4b5563;
+      border-radius: 6px;
+      background: #0f172a;
+      color: white;
+    }
+    input[type="url"]::placeholder {
+      color: #94a3b8;
+    }
+    button {
+      padding: 10px 22px;
+      font-size: 1.1rem;
+      background: #6366f1;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #4f46e5;
+    }
+    #frame-container {
+      height: calc(100vh - 64px);
+      position: relative;
+      background: #0f172a;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 1.3rem;
+      background: rgba(15, 23, 42, 0.6);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <input type="url" id="urlInput" placeholder="Вставь адрес сайта (например, https://example.com)" value="https://wikipedia.org" />
+  <button onclick="loadSite()">Загрузить</button>
+</header>
+
+<div id="frame-container">
+  <div class="placeholder">Введите адрес и нажмите «Загрузить»</div>
+  <iframe id="theFrame" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals"></iframe>
+</div>
+
+<script>
+function loadSite() {
+  const input = document.getElementById('urlInput');
+  let url = input.value.trim();
+
+  if (!url) return;
+
+  // Добавляем https:// если пользователь забыл протокол
+  if (!url.match(/^https?:\/\//i)) {
+    url = 'https://' + url;
+  }
+
+  const frame = document.getElementById('theFrame');
+  const placeholder = document.querySelector('.placeholder');
+
+  frame.src = url;
+  frame.style.display = 'block';
+  if (placeholder) placeholder.style.display = 'none';
+}
+
+// Загружаем начальный сайт сразу
+window.onload = loadSite;
+
+// Можно ещё и по Enter загружать
+document.getElementById('urlInput').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') {
+    loadSite();
+  }
+});
+</script>
+
+</body>
+</html>
